@@ -1,0 +1,37 @@
+# Makes today's horoscope cards every morning and saves them to the "cards" folder.
+name: Daily cards
+
+on:
+  schedule:
+    - cron: "47 8 * * *"   # 8:47 UTC = 3:47 a.m. New York time (4:47 in summer)
+  workflow_dispatch:        # adds a "Run workflow" button for testing
+
+permissions:
+  contents: write           # lets the job save the new cards
+
+jobs:
+  make-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install -r requirements.txt
+
+      - name: Make the cards
+        env:
+          API_NINJAS_KEY: ${{ secrets.API_NINJAS_KEY }}
+          SIGN: cancer
+        run: python make_cards.py
+
+      - name: Save the cards
+        run: |
+          git config user.name "horoscope-bot"
+          git config user.email "horoscope-bot@users.noreply.github.com"
+          git add cards
+          git commit -m "Cards for $(date -u +%F)" || echo "No changes"
+          git push
