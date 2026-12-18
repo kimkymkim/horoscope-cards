@@ -122,6 +122,25 @@ def build_intro_sequence(title):
     add(500, shooting=None)                          # 7. settle
     return seq
 
+def build_home_loop(final):
+    # The Home screen's gentle loop: the finished title card, with one small
+    # moment about every 4 seconds. Each step is (frame, ms to hold it).
+    def f(**changes):
+        return dict(final, **changes)
+    return [
+        (f(), 4000),
+        (f(stars=STARS_TWINKLE), 400),             # stars twinkle
+        (f(), 4000),
+        (f(crab=CRAB_BLINK), 350),                 # crab blinks
+        (f(), 4000),
+        (f(shooting=SHOOTING[0]), 350),            # a shooting star
+        (f(shooting=SHOOTING[2]), 350),
+        (f(), 4000),
+        (f(crab=CRAB_CLOSED), 350),                # snap, snap
+        (f(), 350),
+        (f(crab=CRAB_CLOSED), 350),
+    ]
+
 # ─────────────────────────────────────────────
 # 2. GET THE READING
 # Ask API Ninjas for today's horoscope.
@@ -273,6 +292,7 @@ def draw_page(lines, number, total, header):
 # downloads once:
 #   "HORO" | date (10 letters) | number of intro frames | number of pages
 #   | how long to hold each intro frame (ms) | intro frames | pages
+#   | "LOOP" | number of home-loop steps | how long to hold each (ms) | loop frames
 # ─────────────────────────────────────────────
 
 def to_bits(img):
@@ -329,6 +349,10 @@ packed += bytes([len(intro_imgs), len(page_imgs)])
 packed += b"".join(struct.pack("<H", frame["ms"]) for frame in intro)
 packed += b"".join(to_bits(img) for img in intro_imgs)
 packed += b"".join(to_bits(img) for img in page_imgs)
+home_loop = build_home_loop(intro[-1])
+packed += b"LOOP" + bytes([len(home_loop)])
+packed += b"".join(struct.pack("<H", ms) for _, ms in home_loop)
+packed += b"".join(to_bits(draw_intro(frame, reading["sign"])) for frame, _ in home_loop)
 (out / "today.bin").write_bytes(packed)
 
 print(f"Saved {len(intro_imgs)} intro frames and {len(page_imgs)} pages "
