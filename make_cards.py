@@ -25,7 +25,7 @@ SCREEN_W = 200          # screen width
 SCREEN_H = 200          # screen height
 MARGIN = 4              # empty space around the edges (your setting)
 HEADER_H = 29           # room at the top for the crab, date and page number
-LINE_HEIGHT = 17        # distance from one line of text to the next
+LINE_HEIGHT = 16        # distance from one line of text to the next (10 lines per page)
 
 # Fonts live in the "fonts" folder next to this script.
 FONTS = Path(__file__).parent / "fonts"
