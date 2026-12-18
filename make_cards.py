@@ -247,7 +247,7 @@ def draw_page(lines, number, total, header):
     draw_icon(draw, CRAB, MARGIN, MARGIN, ICON_SCALE)
     icon_w = len(CRAB[0]) * ICON_SCALE
     icon_h = len(CRAB) * ICON_SCALE
-    text_y = MARGIN - 3                      # blackletter sits a little high; nudge it up
+    text_y = MARGIN + 1                      # centres the date on the crab
     draw.text((MARGIN + icon_w + 6, text_y), header, font=HEADER_FONT, fill=0)
     page_label = f"{number}/{total}"
     label_w = HEADER_FONT.getlength(page_label)
@@ -295,8 +295,8 @@ def to_bits(img):
 reading = get_reading(SIGN)
 text = reading["horoscope"]
 
-# "2026-12-18" → "Dec 18", for the header. The crab replaces the sign name.
-header = date.fromisoformat(reading["date"]).strftime("%b %-d")
+# "2026-12-18" → "December 18", for the header. The crab replaces the sign name.
+header = date.fromisoformat(reading["date"]).strftime("%B %-d")
 
 lines = wrap_text(text, FONT, TEXT_W)
 pages = split_into_pages(lines, LINES_PER_PAGE)
