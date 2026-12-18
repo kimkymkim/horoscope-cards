@@ -108,23 +108,18 @@ def build_intro_sequence(title):
         seq.append(dict(base, ms=ms))
 
     add(300)                                         # 1. border and crab alone
-    add(150, stars=STARS[:2])                        # 2. stars pop in...
-    add(150, stars=STARS[:4])
+    add(150, stars=STARS[:3])                        # 2. stars pop in
     add(150, stars=STARS)
-    add(150, moon=MOON_THIN)                         # 3. the moon waxes
-    add(150, moon=MOON_MID)
+    add(150, moon=MOON_MID)                          # 3. the moon waxes
     add(200, moon=MOON_FULL)
     add(150, fade=0.25)                              # 4. the name fades in as a whole word
     add(150, fade=0.5)
     add(250, fade=1)
     add(150, crab=CRAB_BLINK)                        # 5. blink...
-    add(150, crab=CRAB)
     add(150, crab=CRAB_CLOSED)                       #    ...and snap
-    add(150, crab=CRAB)
-    for head in SHOOTING:                            # 6. a shooting star
-        add(100, shooting=head)
-    add(200, shooting=None, stars=STARS_TWINKLE)     # 7. a last twinkle, then settle
-    add(800, stars=STARS)
+    add(100, crab=CRAB, shooting=SHOOTING[0])        # 6. a shooting star
+    add(100, shooting=SHOOTING[2])
+    add(500, shooting=None)                          # 7. settle
     return seq
 
 # ─────────────────────────────────────────────
