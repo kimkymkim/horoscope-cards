@@ -3,7 +3,10 @@ name: Daily cards
 
 on:
   schedule:
-    - cron: "47 8 * * *"   # 8:47 UTC = 3:47 a.m. New York time (4:47 in summer)
+    # Every hour from about midnight to 7 a.m. New York time. GitHub often
+    # starts scheduled jobs hours late, so several tries make sure at least
+    # one finishes before 9 a.m. Later runs find nothing new and save nothing.
+    - cron: "17 5-12 * * *"
   workflow_dispatch:        # adds a "Run workflow" button for testing
 
 permissions:
